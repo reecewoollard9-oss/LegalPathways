@@ -1,4 +1,3 @@
-
 const topicText = {
     family: `Family law —
 
@@ -57,7 +56,6 @@ const topicText = {
 - Personal immigration lawyers display evidence of clients identity and help inform them of their rights in the UK.
 - These lawyers have deep knowledge regarding tribunals and court methods.`,
 
-
     police: `Police —
 
 - Police officers enforce the UK law onto our country with an aim to protect the community from crime, whilst supporting victims and witnesses of crime and also providing general reassurance to the public. The police aim to make the community safer by upholding the law and keeping the peace, preventing crime and antisocial behaviour, protecting and reassuring communities, and investigating crime and bringing offenders to justice.
@@ -89,11 +87,7 @@ const topicText = {
 - For college students, there is the option to join cadets which is a good way to get experience for the armed forces alongside your studies.
 - This job role especially is highly accessible to anyone from any socioeconomic background as there are no qualifications. Furthermore, there is also the option to get funding to become an officer through a scholarship which is offered by Army Officer Scholarship Scheme for example.`,
 
-
-    
-
-
-ncfe: `Understanding NCFE qualifications —
+    ncfe: `Understanding NCFE qualifications —
 
 - NCFE is a UK vocational qualification awarded by the Northern Council for Further Education.
 - NCFE Level 1 = Introductory.
@@ -103,7 +97,7 @@ ncfe: `Understanding NCFE qualifications —
 - Several course pages reviewed do not specify which NCFE Level 3 awards they accept.
 - Applicants should confirm whether their exact qualification meets the course requirements.`,
 
-"law-routes": `Law degree opportunities —
+    "law-routes": `Law degree opportunities —
 
 - Birmingham City University offers Law LLB (Hons). Its published requirements include NCFE CACHE Level 3 qualifications at 112 UCAS points. Other routes include A levels at BBC, BTEC at 112 points, T Level at Merit, and Access to HE with 60 credits, including at least 45 at Level 3.
 - Birmingham City University also offers Law with Foundation Year, listing 80 UCAS points and NCFE CACHE Level 3 qualifications at that tariff level.
@@ -112,7 +106,7 @@ ncfe: `Understanding NCFE qualifications —
 - The University of Huddersfield lists 112–120 UCAS points for its 2027/28 Law LLB (Hons). Applicants with NCFE qualifications should confirm the qualification-specific offer before applying.
 - The University of Brighton offers Law LLB (Hons) with Integrated Foundation Year, with a 2027 offer of 72–80 UCAS points. Other Level 3 qualifications are considered individually.`,
 
-"paramedic-routes": `Paramedic Science opportunities —
+    "paramedic-routes": `Paramedic Science opportunities —
 
 - Birmingham City University lists NCFE CACHE Level 3 qualifications at 120 UCAS points. The course also specifies relevant Health, Healthcare Science or Science subjects for some qualification routes. Applicants should confirm the exact CACHE award with admissions.
 - The University of Lincoln specifically lists NCFE CACHE Level 3 Technical Occupational Entry in Social Care (Diploma) at Distinction. It also lists relevant T Levels at Merit and Access to HE routes. GCSE requirements include English, Maths and Science at grade 4 or above, or accepted equivalents.
@@ -122,7 +116,7 @@ ncfe: `Understanding NCFE qualifications —
 - Other universities researched include Coventry, Wolverhampton, Ulster, Sunderland, Portsmouth, Edge Hill, Worcester, Hertfordshire and Brighton. Their published pages do not all name specific NCFE awards, so applicants should check their exact qualification with admissions.
 - Some courses also have additional requirements, such as interviews, relevant experience, occupational health checks, DBS checks or minimum age requirements.`,
 
-"policing-routes": `Policing and uniformed services —
+    "policing-routes": `Policing and uniformed services —
 
 - The University of Derby offers Policing and Investigations BA (Hons), listing 112 UCAS points. Its published entry requirements do not name a specific NCFE qualification, so applicants should check whether their exact award is accepted.
 - Derby also offers an alternative route: applicants who successfully complete its Foundation in Policing qualification, run with Nottinghamshire Police and Derbyshire Constabulary, qualify for entry.
@@ -132,7 +126,7 @@ ncfe: `Understanding NCFE qualifications —
 - The University of Portsmouth offers Professional Policing BSc (Hons), requiring 104–120 UCAS points from three A levels or equivalent. Its page does not specify which NCFE Policing or Uniformed Services awards meet this equivalence.
 - Other researched options include Professional Policing courses at Edge Hill University, the University of Worcester and the University of Huddersfield. Applicants should check the exact qualification requirements with each university.`,
 
-"foundation-routes": `Foundation-year routes —
+    "foundation-routes": `Foundation-year routes —
 
 - Birmingham City University offers Law with Foundation Year, listing 80 UCAS points and NCFE CACHE Level 3 qualifications at that tariff level.
 - The University of South Wales offers Public Services with Foundation Year, listing 48 UCAS points. Accepted examples include A levels at DD, BTEC Extended Diploma at PPP, Access to HE Pass and T Level Pass.
@@ -142,7 +136,7 @@ ncfe: `Understanding NCFE qualifications —
 - The University of Portsmouth offers Law LLB (Hons) with Foundation Year through International College Portsmouth (ICP), listing 32 UCAS points at A level or equivalent. Successful completion of the foundation year guarantees a place on its LLB Law.
 - The University of Brighton offers Law LLB (Hons) with Integrated Foundation Year, with a 2027 offer of 72–80 UCAS points. Other Level 3 qualifications are considered individually.`,
 
-"checking-requirements": `Checking course requirements —
+    "checking-requirements": `Checking course requirements —
 
 - A university listing a UCAS point requirement does not automatically mean it accepts every NCFE Level 3 qualification.
 - Some universities specifically name the NCFE CACHE award they accept, while others consider qualifications individually or do not identify a specific NCFE award.
@@ -153,59 +147,349 @@ ncfe: `Understanding NCFE qualifications —
 - Foundation-year routes may have different UCAS point requirements and qualification conditions from direct-entry courses.
 - Course requirements can vary by university, campus and year of entry. Always check the current course page and contact admissions to confirm whether the exact qualification is accepted.`
 };
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modal-title");
+const modalText = document.getElementById("modal-text");
 
+document.querySelectorAll("[data-open]").forEach(card => card.addEventListener("click", () => {
+    const key = card.dataset.open;
+    modalTitle.textContent = key.split("-").map(x => x[0].toUpperCase() + x.slice(1)).join(" ");
 
+    const lines = topicText[key].split("\n").filter(line => line.trim() !== "");
 
-const modal=document.getElementById("modal"), modalTitle=document.getElementById("modal-title"), modalText=document.getElementById("modal-text");
-document.querySelectorAll("[data-open]").forEach(card=>card.addEventListener("click",()=>{
- const key=card.dataset.open; modalTitle.textContent=key.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ");
- const lines = topicText[key].split("\n").filter(line => line.trim() !== "");
+    modalText.innerHTML = "";
 
-modalText.innerHTML = "";
+    const heading = document.createElement("h3");
+    heading.textContent = lines[0].replace("—", "").trim();
+    modalText.appendChild(heading);
 
-const heading = document.createElement("h3");
-heading.textContent = lines[0].replace("—", "").trim();
-modalText.appendChild(heading);
+    const list = document.createElement("ul");
 
-const list = document.createElement("ul");
+    lines.slice(1).forEach(line => {
+        const item = document.createElement("li");
+        item.textContent = line.replace(/^-/, "").trim();
+        list.appendChild(item);
+    });
 
-lines.slice(1).forEach(line => {
-    const item = document.createElement("li");
-    item.textContent = line.replace(/^-/, "").trim();
-    list.appendChild(item);
+    modalText.appendChild(list);
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+}));
+
+function closeModal() {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+});
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeModal();
 });
 
-modalText.appendChild(list);
- modal.classList.add("show");modal.setAttribute("aria-hidden","false");
-}));
-function closeModal(){modal.classList.remove("show");modal.setAttribute("aria-hidden","true")}
-document.getElementById("modal-close").addEventListener("click",closeModal);
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-const toggle=document.getElementById("menu-toggle"), links=document.getElementById("nav-links");
-toggle.addEventListener("click",()=>{const open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
-links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
+const toggle = document.getElementById("menu-toggle");
+const links = document.getElementById("nav-links");
 
-// Free keyword-matching navigation chatbot. No AI API, account or server required.
-const chat=document.getElementById("chat"), backdrop=document.getElementById("backdrop"), input=document.getElementById("chat-input"), messages=document.getElementById("messages");
-function openChat(){chat.classList.add("show");backdrop.style.display="block";chat.setAttribute("aria-hidden","false");input.focus()}
-function closeChat(){chat.classList.remove("show");backdrop.style.display="none";chat.setAttribute("aria-hidden","true")}
-document.getElementById("open-chat").addEventListener("click",openChat);
-document.getElementById("close-chat").addEventListener("click",closeChat);
-backdrop.addEventListener("click",closeChat);
-function reply(q){
- q=q.toLowerCase();
- if(/practice|family|employment|corporate|criminal|property|real estate|intellectual|human rights/.test(q))return 'The seven practice areas are in the “Practice Areas” section. Select a topic card to open its panel.';
- if(/paralegal|administrator|court reporter|title examiner|cashier|legal role|job role/.test(q))return 'Open “Roles within Law” to find expandable sections for paralegal, legal administrator, court reporter, title examiner and legal cashier.';
- if(/uniform|police|fire|paramedic|armed forces|military/.test(q))return 'Visit “Uniformed Services” for the police, fire services, paramedics and armed forces sections.';
- if(/qualification|ncfe|university|entry requirement|foundation|course|ucas/.test(q))return 'Visit “Qualifications & University Routes” for the NCFE and course-entry research section.';
- if(/pathway|route|career|apprentice|experience/.test(q))return 'Scroll to “Career Pathway Map” for the pathway template, or “Qualifications & University Routes” for education information.';
- if(/hello|hi|hey/.test(q))return 'Hello! Ask me where to find practice areas, legal roles, uniformed services, qualifications or career pathways.';
- return 'I can help you navigate this website. Try asking about practice areas, legal roles, uniformed services, qualifications or career pathways.';
+toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+});
+
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+}));
+
+
+// IMPROVED LEGAL PATHWAYS SUPPORT CHAT
+
+const chat = document.getElementById("chat");
+const backdrop = document.getElementById("backdrop");
+const input = document.getElementById("chat-input");
+const messages = document.getElementById("messages");
+
+function openChat() {
+    chat.classList.add("show");
+    backdrop.style.display = "block";
+    chat.setAttribute("aria-hidden", "false");
+    input.focus();
 }
-function send(q){q=q.trim();if(!q)return;const u=document.createElement("p");u.className="user";u.textContent=q;messages.appendChild(u);const b=document.createElement("p");b.className="bot";b.textContent=reply(q);messages.appendChild(b);messages.scrollTop=messages.scrollHeight}
-document.getElementById("chat-form").addEventListener("submit",e=>{e.preventDefault();send(input.value);input.value="";input.focus()});
-document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.q)));
+
+function closeChat() {
+    chat.classList.remove("show");
+    backdrop.style.display = "none";
+    chat.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("open-chat").addEventListener("click", openChat);
+document.getElementById("close-chat").addEventListener("click", closeChat);
+backdrop.addEventListener("click", closeChat);
+
+
+// WEBSITE NAVIGATION DESTINATIONS
+
+const chatSections = {
+    practice: {
+        name: "Practice areas",
+        link: "#practice"
+    },
+    roles: {
+        name: "Legal roles",
+        link: "#legal-roles"
+    },
+    uniformed: {
+        name: "Uniformed services",
+        link: "#uniformed"
+    },
+    qualifications: {
+        name: "Qualifications and university routes",
+        link: "#qualifications"
+    },
+    careers: {
+        name: "Career pathway map",
+        link: "#career-map"
+    }
+};
+
+
+// ANSWER QUESTIONS
+
+function getChatResponse(question) {
+    const q = question.toLowerCase();
+
+    // Greetings
+    if (/hello|hi|hey|good morning|good afternoon/.test(q)) {
+        return {
+            text: "Hello! Welcome to Legal Pathways. I can help you explore legal careers, qualifications, apprenticeships and uniformed services. What would you like to know?",
+            section: null
+        };
+    }
+
+    // Solicitors
+    if (/solicitor|solicitors/.test(q)) {
+        return {
+            text: "Solicitors provide legal advice and represent clients across different areas of law. You can explore the legal career sections and compare the routes into different professions.",
+            section: "roles"
+        };
+    }
+
+    // Barristers
+    if (/barrister|barristers/.test(q)) {
+        return {
+            text: "Barristers are specialist legal advocates who represent clients and provide expert legal opinions. Explore the legal careers section to learn more about different roles in the legal sector.",
+            section: "roles"
+        };
+    }
+
+    // Paralegals
+    if (/paralegal/.test(q)) {
+        return {
+            text: "A law degree is not essential to become a paralegal. Possible routes include a Level 3 Paralegal Apprenticeship, relevant college qualifications and legal work experience.",
+            section: "roles"
+        };
+    }
+
+    // Legal administrators
+    if (/legal administrator|legal administration/.test(q)) {
+        return {
+            text: "Legal administrators support lawyers and legal teams through document management, organisation, client communication and administrative work. College courses, apprenticeships and work-based training can provide routes into this role.",
+            section: "roles"
+        };
+    }
+
+    // Legal cashiers
+    if (/legal cashier|legal cashiers/.test(q)) {
+        return {
+            text: "Legal cashiers manage financial transactions, bookkeeping and accounting within law firms. Relevant finance and administration apprenticeships can provide a route into this career.",
+            section: "roles"
+        };
+    }
+
+    // Court reporters
+    if (/court reporter|court reporting/.test(q)) {
+        return {
+            text: "Court reporters produce accurate records of court proceedings. Strong English and listening skills are important, and a specific law degree is not required according to the information on this website.",
+            section: "roles"
+        };
+    }
+
+    // Title examiners
+    if (/title examiner|property title/.test(q)) {
+        return {
+            text: "Title examiners investigate property records and ownership histories. Relevant routes can include conveyancing apprenticeships and work experience in property law.",
+            section: "roles"
+        };
+    }
+
+    // Practice areas
+    if (/practice area|family law|employment law|corporate law|criminal law|human rights|intellectual property|real estate|property law/.test(q)) {
+        return {
+            text: "There are several areas of law to explore, including family, employment, corporate, criminal, property, intellectual property and human rights law. Each involves different responsibilities and types of clients.",
+            section: "practice"
+        };
+    }
+
+    // Police
+    if (/police officer|police force|policing/.test(q)) {
+        return {
+            text: "There are different routes into policing, including direct entry programmes and apprenticeships. You can explore the police information and university policing opportunities on this website.",
+            section: "uniformed"
+        };
+    }
+
+    // Fire services
+    if (/firefighter|fire service|fire services/.test(q)) {
+        return {
+            text: "You can explore routes into the fire service through apprenticeships, college qualifications, direct applications and fire service training.",
+            section: "uniformed"
+        };
+    }
+
+    // Paramedics
+    if (/paramedic|paramedics|ambulance/.test(q)) {
+        return {
+            text: "Routes into paramedic careers include university study, degree apprenticeships and gaining relevant healthcare experience. Some universities also accept specific NCFE CACHE qualifications.",
+            section: "qualifications"
+        };
+    }
+
+    // Armed forces
+    if (/armed forces|military|army|navy|raf/.test(q)) {
+        return {
+            text: "The armed forces offer careers across areas such as combat, engineering, logistics, medicine and IT. You can explore the uniformed services section for more information.",
+            section: "uniformed"
+        };
+    }
+
+    // NCFE
+    if (/ncfe|cache qualification|level 3 qualification/.test(q)) {
+        return {
+            text: "NCFE qualifications are vocational qualifications. Level 3 qualifications can support progression into employment or higher education, but universities may differ in which specific awards they accept.",
+            section: "qualifications"
+        };
+    }
+
+    // University
+    if (/university|degree|ucas|entry requirements|entry requirement/.test(q)) {
+        return {
+            text: "University entry requirements vary by course and institution. Some courses accept specific NCFE qualifications, while others assess them individually. Always confirm your exact qualification with admissions.",
+            section: "qualifications"
+        };
+    }
+
+    // Apprenticeships
+    if (/apprenticeship|apprenticeships|apprentice/.test(q)) {
+        return {
+            text: "Apprenticeships combine employment with structured learning. They can provide routes into legal careers and uniformed services without following a traditional university route.",
+            section: "careers"
+        };
+    }
+
+    // Foundation years
+    if (/foundation year|foundation course/.test(q)) {
+        return {
+            text: "Foundation years can provide an alternative route into university for students who do not meet the usual direct-entry requirements. Different universities have different entry criteria.",
+            section: "qualifications"
+        };
+    }
+
+    // Career pathways
+    if (/career pathway|career route|career progression|how do i become|how to become/.test(q)) {
+        return {
+            text: "The career pathway map helps you explore possible starting points, qualifications and progression routes into different professions.",
+            section: "careers"
+        };
+    }
+
+    // No degree
+    if (/without a degree|no degree|degree necessary|need a degree/.test(q)) {
+        return {
+            text: "A degree is not essential for every career in the legal sector. Roles such as paralegal, legal administrator and legal cashier can have alternative entry routes.",
+            section: "roles"
+        };
+    }
+
+    // Help
+    if (/help|what can you do|what can i ask/.test(q)) {
+        return {
+            text: "I can help you explore legal careers, uniformed services, university courses, NCFE qualifications, apprenticeships and career pathways. Try asking me about a particular job.",
+            section: null
+        };
+    }
+
+    // Fallback
+    return {
+        text: "I'm not quite sure about that question. I can help with legal careers, practice areas, uniformed services, qualifications, university routes and apprenticeships. Try asking about one of these topics.",
+        section: null
+    };
+}
+
+
+// DISPLAY CHAT MESSAGES
+
+function addMessage(text, type) {
+    const message = document.createElement("p");
+    message.className = type;
+    message.textContent = text;
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+
+// SEND QUESTION AND DISPLAY ANSWER
+
+function sendChatMessage(question) {
+    question = question.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    const response = getChatResponse(question);
+    addMessage(response.text, "bot");
+
+    // Provide a direct link to the relevant website section
+    if (response.section) {
+        const destination = chatSections[response.section];
+
+        const link = document.createElement("a");
+        link.href = destination.link;
+        link.textContent = "Explore " + destination.name + " →";
+        link.className = "chat-link";
+
+        link.addEventListener("click", () => {
+            closeChat();
+        });
+
+        messages.appendChild(link);
+    }
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+
+// FORM SUBMISSION
+
+document.getElementById("chat-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    sendChatMessage(input.value);
+
+    input.value = "";
+    input.focus();
+});
+
+
+// SUGGESTED QUESTIONS
+
+document.querySelectorAll("[data-q]").forEach(button => {
+    button.addEventListener("click", () => {
+        sendChatMessage(button.dataset.q);
+    });
+});
 // INTERACTIVE CAREER PATHWAY MAP
 
 const careerPathways = {
@@ -224,56 +508,58 @@ const careerPathways = {
         ],
         destination: "The career progession within the role generally follows 2 main routes: advancing within paralegal and legal operation roles, or qualifying as a fully regulated lawyer (such as a solicitor or chartered legal executive)"
     },
-"solicitor": {
-    name: "Solicitor",
-    startingPoint: "[Add researched starting point]",
-    routes: [
-        {
-            title: "[Route 1 title]",
-            description: "[Add researched route information]"
-        },
-        {
-            title: "[Route 2 title]",
-            description: "[Add researched route information]"
-        }
-    ],
-    destination: "[Add researched career progression information]"
-},
 
-"barrister": {
-    name: "Barrister",
-    startingPoint: "[Add researched starting point]",
-    routes: [
-        {
-            title: "[Route 1 title]",
-            description: "[Add researched route information]"
-        },
-        {
-            title: "[Route 2 title]",
-            description: "[Add researched route information]"
-        }
-    ],
-    destination: "[Add researched career progression information]"
-},
+    "solicitor": {
+        name: "Solicitor",
+        startingPoint: "[Add researched starting point]",
+        routes: [
+            {
+                title: "[Route 1 title]",
+                description: "[Add researched route information]"
+            },
+            {
+                title: "[Route 2 title]",
+                description: "[Add researched route information]"
+            }
+        ],
+        destination: "[Add researched career progression information]"
+    },
+
+    "barrister": {
+        name: "Barrister",
+        startingPoint: "[Add researched starting point]",
+        routes: [
+            {
+                title: "[Route 1 title]",
+                description: "[Add researched route information]"
+            },
+            {
+                title: "[Route 2 title]",
+                description: "[Add researched route information]"
+            }
+        ],
+        destination: "[Add researched career progression information]"
+    },
+
     "legal-administrator": {
-    name: "Legal administrator",
-    startingPoint: "Legal administrators provide support to lawyers, legal teams and paralegals within lawfirms by managing tasks such as document handling and file organisation, answering enquiries and arranging appointments to ensure that the law firm can run smoothly. No Law degree is required for this role and there are 3 main routes which individuals can take to attain this role: College qualifications, apprenticeships, and work-based or professional training",
-    routes: [
-        {
-            title: "College qualifications",
-            description: "College courses enabling to get into this role include studying law, legal work or even T levels in legal services. Other courses developing necessary skills are also incredibly valuable for this role"
-        },
-        {
-            title: "Apprenticeships",
-            description: "Apprenticeships such as Business Administration Level 3 Apprenticeship are valuable withiin ths role as it develops skills such as administration, organisation, communication and IT skills. The apprenticeship can involve working within a law firm and supporting legal teams. This provides practical experience of handling documents, maintaing records and communicating with clients. Additionally, the Level 3 Paralegal Apprenticeship could also be useful here as another possible option"
-        },
-        {
-            title: "Work-based or professional training",
-            description:"Another route into this role could be through starting as an administrative assistant within a law firm, as result you begin gaining experience handling documents, organising files and communicating with clients. You develop knowledge whilst working and ultimately progress into a trainee legal administrator or legal secretary position"
-        }
-    ],
-    destination: "With experience and potentially further training, someone could move into other legal support roles such as legal secretaries and paralegals. Additionally, they could also move into management such as Administration Manager or Legal Operations Manager"
-},
+        name: "Legal administrator",
+        startingPoint: "Legal administrators provide support to lawyers, legal teams and paralegals within lawfirms by managing tasks such as document handling and file organisation, answering enquiries and arranging appointments to ensure that the law firm can run smoothly. No Law degree is required for this role and there are 3 main routes which individuals can take to attain this role: College qualifications, apprenticeships, and work-based or professional training",
+        routes: [
+            {
+                title: "College qualifications",
+                description: "College courses enabling to get into this role include studying law, legal work or even T levels in legal services. Other courses developing necessary skills are also incredibly valuable for this role"
+            },
+            {
+                title: "Apprenticeships",
+                description: "Apprenticeships such as Business Administration Level 3 Apprenticeship are valuable withiin ths role as it develops skills such as administration, organisation, communication and IT skills. The apprenticeship can involve working within a law firm and supporting legal teams. This provides practical experience of handling documents, maintaing records and communicating with clients. Additionally, the Level 3 Paralegal Apprenticeship could also be useful here as another possible option"
+            },
+            {
+                title: "Work-based or professional training",
+                description: "Another route into this role could be through starting as an administrative assistant within a law firm, as result you begin gaining experience handling documents, organising files and communicating with clients. You develop knowledge whilst working and ultimately progress into a trainee legal administrator or legal secretary position"
+            }
+        ],
+        destination: "With experience and potentially further training, someone could move into other legal support roles such as legal secretaries and paralegals. Additionally, they could also move into management such as Administration Manager or Legal Operations Manager"
+    },
 
     "legal-cashier": {
         name: "Legal cashier",
@@ -283,10 +569,10 @@ const careerPathways = {
                 title: "Apprenticeships",
                 description: "There are a variety of apprenticeships which you can undertake to obtain this job role such as: Business Administrator Level 3 Apprenticeship, Accounts or Finance Assistant Level 2 Apprenticeship or Assistant Accountant Level 3 Apprenticeship. The Business Administrator Level 3 Apprenticeship combines administration training with practical legal cashier duties whereas the others directly develop the necessary skills to fulfill the role of a legal cashier "
             },
-        { 
-            title: "Trainee Roles",
-            description: "Trainee role such as 'Trainee Legal Cashier' and 'Accounts/Finance Assistant' both directly develop the skills necessary for the role of legal cashier and will ultimately allow you to secure a role as a legal cashier"
-        }
+            {
+                title: "Trainee Roles",
+                description: "Trainee role such as 'Trainee Legal Cashier' and 'Accounts/Finance Assistant' both directly develop the skills necessary for the role of legal cashier and will ultimately allow you to secure a role as a legal cashier"
+            }
         ],
         destination: "Legal Cashiers could develop into more senior or managerial roles such as 'Senior Legal Cashier' and 'Legal Finance Manager' throughout their careers"
     },
@@ -323,7 +609,6 @@ const careerPathways = {
                 title: "Police Constable Entry Programme",
                 description: "The Police Constable Entry Programme is a 2 year training programme which you can apply for straight from college. Once the programme is complete the individual can specialise into specialist policing roles for wherever their interest lies"
             },
-        
             {
                 title: "Apprenticeship",
                 description: "There are many apprenticeships available targeted at young students who have just finished college which educate you on the role as well as providing you with work experience, which creates a strong foundation for joining the police force"
@@ -340,7 +625,6 @@ const careerPathways = {
                 title: "Apprenticeship",
                 description: "The Level 3 Operational Firefighter Apprenticeship lasts for around 24 months and combines practical workplace training with off-the-job learning, you develop skills necessary to pursue a career within the fire service and provides a direct employment-based route into the fire service"
             },
-
             {
                 title: "College Qualifications",
                 description: "Courses, such as Level 2 Public Services and Level 3 Uniformed protective services, develop foundational knowledge of uniformed services, teamwork and physical preparation, and develop necessary skills for the firefighting profession. Whilst these courses prepare you for this profession they do not gurantee a firefighting position "
@@ -351,26 +635,46 @@ const careerPathways = {
 
     "paramedic": {
         name: "Paramedic",
-        startingPoint: "Paramedics are health professionals who provide emergency help to the public. They provide specialist care and treatment to patients who have been involved in accidents, emergencies or any other crises and their job is to help those people and save lives. For this role, there is a higher level of education necessary but does not mean it is necessary to go to university",
+        startingPoint: "Paramedics are healthcare professionals who assess patients, provide emergency treatment and make decisions about their care. They respond to accidents, emergencies and other medical situations, helping to save lives. Although a higher level of education is required, attending university is not the only way to become a paramedic.",
         routes: [
             {
-                title: "[Route 1 title]",
-                description: "[Add researched route information]"
+                title: "University degree",
+                description: "One route is to complete an approved BSc degree in Paramedic Science or Paramedic Practice. These courses usually take three years full-time and combine academic study with practical placements. Entry requirements vary between universities, but applicants commonly need two or three A-levels or equivalent qualifications, often including a science subject. After completing the course, graduates must register with the Health and Care Professions Council (HCPC) before practising as a paramedic."
+            },
+            {
+                title: "Degree apprenticeship",
+                description: "Another route is a Level 6 Paramedic Degree Apprenticeship. This combines paid employment with university-level study and practical training, allowing apprentices to gain experience while working towards their qualification. The apprenticeship typically takes around three years to complete. Entry requirements and available positions depend on the ambulance service offering the apprenticeship."
+            },
+            {
+                title: "Progression through ambulance service roles",
+                description: "People can also begin in ambulance support roles, such as an ambulance care assistant, assistant ambulance practitioner or emergency medical technician. These positions provide experience in the ambulance service and can offer opportunities to progress towards further training. However, working in one of these roles does not automatically qualify someone as a paramedic; an approved qualification and HCPC registration are still required."
             }
         ],
-        destination: "[Add researched career progression information]"
+        destination: "After qualifying and registering with the HCPC, paramedics can develop their skills and progress into more specialised positions. Opportunities include enhanced clinical practitioner and advanced clinical practitioner roles, as well as positions in leadership, management, education and specialist healthcare services."
     },
 
     "armed-forces": {
         name: "Armed forces",
-        startingPoint: "[Add researched starting point]",
+        startingPoint: "The UK Armed Forces consist of three main services: the British Army, the Royal Navy and the Royal Air Force (RAF). They offer a wide range of careers, including combat, engineering, healthcare, intelligence, logistics and administration. Entry requirements depend on the service and specific role, with applicants generally needing to meet relevant age, nationality, medical and fitness requirements. A university degree is not necessary for every position.",
         routes: [
             {
-                title: "[Route 1 title]",
-                description: "[Add researched route information]"
+                title: "Regular service",
+                description: "Regular service involves joining the Armed Forces as a full-time member. The British Army recruits soldiers, the Royal Navy recruits ratings and the RAF recruits personnel into a variety of enlisted roles. Many positions provide specialist training after joining, and some offer recognised qualifications or apprenticeships. Formal academic qualifications are not required for every role, although specialist positions may have particular entry requirements."
+            },
+            {
+                title: "Reserve service",
+                description: "Reserve service allows individuals to serve part-time while usually maintaining civilian employment or continuing their education. The Army Reserve, Royal Naval Reserve and RAF Reserves provide opportunities to train alongside regular personnel. Reservists undertake training and may support operations in the UK or overseas. The time commitments and eligibility requirements vary depending on the service and role."
+            },
+            {
+                title: "Officer entry",
+                description: "Another route is to join as an officer, taking on leadership, management and decision-making responsibilities. Officer recruitment involves an application and selection process, followed by specialist training. For example, successful British Army officer candidates train at the Royal Military Academy Sandhurst. A university degree is not essential for every officer route, although academic requirements vary between the Army, Royal Navy, RAF and individual roles."
+            },
+            {
+                title: "Specialist roles",
+                description: "The Armed Forces also recruit people into specialist careers, including medicine, engineering, information technology, intelligence and logistics. Some positions require applicants to already hold relevant professional qualifications or degrees, while others provide training after recruitment. Apprenticeships are also available in a range of technical and professional areas."
             }
         ],
-        destination: "[Add researched career progression information]"
+        destination: "Career progression within the Armed Forces can involve promotion through military ranks, specialist training and taking on greater leadership responsibilities. Officers can progress into increasingly senior command and management positions. Personnel can also gain professional qualifications and transferable skills that may support future civilian careers after leaving the Armed Forces."
     }
 };
 
@@ -378,7 +682,6 @@ const careerButtons = document.querySelectorAll(".career-option");
 
 careerButtons.forEach(button => {
     button.addEventListener("click", () => {
-
         const selectedCareer = button.dataset.career;
         const pathway = careerPathways[selectedCareer];
 
@@ -413,7 +716,6 @@ careerButtons.forEach(button => {
 
         careerButtons.forEach(btn => btn.classList.remove("active"));
         button.classList.add("active");
-
     });
 });
 
